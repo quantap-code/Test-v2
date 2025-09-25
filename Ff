@@ -1,0 +1,197 @@
+import tkinter as tk
+from tkinter import ttk, messagebox
+from itertools import cycle
+
+class QuantapCodeGUI:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("🌈 QuantapCode GUI")
+        self.root.geometry("900x650")
+        self.root.configure(bg="#1a1a1a")
+
+        self.rainbow_colors = cycle(['#FF6B6B', '#FF8E53', '#FFD166',
+                                     '#06D6A0', '#118AB2', '#073B4C', '#7209B7'])
+        self.toggle_states = {}
+
+        self.create_header()
+        self.create_sidebar()
+        self.create_main_frame()
+        self.create_status_bar()
+
+        self.animate_rainbow()
+
+    def create_header(self):
+        self.header_frame = tk.Frame(self.root, bg="#1a1a1a", height=80)
+        self.header_frame.pack(fill="x")
+
+        self.title_label = tk.Label(self.header_frame,
+                                    text="🌈 QuantapCode - GUI Rainbow",
+                                    font=("Arial", 20, "bold"),
+                                    fg="white", bg="#1a1a1a")
+        self.title_label.pack(pady=20)
+
+    def create_sidebar(self):
+        sidebar = tk.Frame(self.root, bg="#2a2a2a", width=220)
+        sidebar.pack(side="left", fill="y")
+
+        nav_buttons = [
+            ("🏠 Dashboard", self.show_dashboard),
+            ("⚡ Tính Năng", self.show_features),
+            ("🎨 Giao Diện", self.show_themes),
+            ("🔧 Công Cụ", self.show_tools),
+            ("⚙️ Cài Đặt", self.show_settings)
+        ]
+
+        for text, cmd in nav_buttons:
+            btn = tk.Button(sidebar, text=text, command=cmd,
+                            bg="#2a2a2a", fg="white",
+                            font=("Arial", 11, "bold"),
+                            relief="flat", activebackground="#06D6A0",
+                            activeforeground="black", width=20, pady=8)
+            btn.pack(pady=5)
+
+    def create_main_frame(self):
+        self.main_frame = tk.Frame(self.root, bg="#1a1a1a")
+        self.main_frame.pack(side="right", expand=True, fill="both")
+        self.show_dashboard()
+
+    def create_status_bar(self):
+        status = tk.Frame(self.root, bg="#1a1a1a", height=30)
+        status.pack(fill="x", side="bottom")
+
+        self.status_label = tk.Label(status,
+                                     text="🟢 Hệ thống sẵn sàng",
+                                     bg="#1a1a1a", fg="#FFD166",
+                                     font=("Arial", 9))
+        self.status_label.pack(side="left", padx=10)
+
+        self.rainbow_dot = tk.Label(status, text="●",
+                                    bg="#1a1a1a", font=("Arial", 12))
+        self.rainbow_dot.pack(side="right", padx=10)
+
+    def create_toggle(self, parent, text, default_state=False):
+        frame = tk.Frame(parent, bg="#2a2a2a")
+        frame.pack(fill="x", pady=5)
+
+        label = tk.Label(frame, text=text, bg="#2a2a2a",
+                         fg="white", font=("Arial", 10))
+        label.pack(side="left")
+
+        self.toggle_states[text] = default_state
+
+        def toggle():
+            self.toggle_states[text] = not self.toggle_states[text]
+            update_toggle()
+            self.toggle_action(text, self.toggle_states[text])
+
+        def update_toggle():
+            if self.toggle_states[text]:
+                toggle_btn.config(text="BẬT", bg="#06D6A0")
+                status_lbl.config(text="● ON", fg="#06D6A0")
+            else:
+                toggle_btn.config(text="TẮT", bg="#FF6B6B")
+                status_lbl.config(text="○ OFF", fg="#FF6B6B")
+
+        toggle_btn = tk.Button(frame, text="BẬT" if default_state else "TẮT",
+                               command=toggle,
+                               bg="#06D6A0" if default_state else "#FF6B6B",
+                               fg="black", font=("Arial", 8, "bold"),
+                               width=5, bd=0)
+        toggle_btn.pack(side="right", padx=5)
+
+        status_lbl = tk.Label(frame,
+                              text="● ON" if default_state else "○ OFF",
+                              fg="#06D6A0" if default_state else "#FF6B6B",
+                              bg="#2a2a2a", font=("Arial", 8))
+        status_lbl.pack(side="right")
+
+    def toggle_action(self, name, state):
+        if name == "Fly Bypass 15s":
+            messagebox.showinfo("Fly Bypass 15s",
+                                "✅ Đã bật" if state else "❌ Đã tắt")
+
+        elif name == "Fly Bypass DFO":
+            messagebox.showinfo("Fly Bypass DFO",
+                                "✅ Đã bật" if state else "❌ Đã tắt")
+
+        elif name == "NoClip":
+            messagebox.showinfo("NoClip",
+                                "NoClip Bật" if state else "NoClip Tắt")
+
+        elif name == "Tàng hình":
+            messagebox.showinfo("Tàng hình",
+                                "Đã bật" if state else "Đã tắt")
+
+        elif name == "Quân Fly":
+            messagebox.showinfo("Quân Fly",
+                                "Bật" if state else "Tắt")
+
+        elif name == "Thông báo nhanh":
+            messagebox.showinfo("Thông báo",
+                                "Đã bật" if state else "Đã tắt")
+
+    def show_dashboard(self):
+        self.clear_main()
+        lbl = tk.Label(self.main_frame,
+                       text="🌟 Dashboard",
+                       bg="#1a1a1a", fg="#FFD166",
+                       font=("Arial", 16, "bold"))
+        lbl.pack(pady=20)
+
+        toggle_frame = tk.LabelFrame(self.main_frame,
+                                     text="🎛️ Tùy chọn",
+                                     bg="#2a2a2a", fg="white",
+                                     font=("Arial", 12, "bold"),
+                                     padx=10, pady=10)
+        toggle_frame.pack(fill="x", padx=20, pady=10)
+
+        toggles = [
+            ("Rainbow Toggle", True),
+            ("Fly Bypass 15s", False),
+            ("Fly Bypass DFO", False),
+            ("NoClip", False),
+            ("Tàng hình", False),
+            ("Quân Fly", False),
+            ("Thông báo nhanh", True)
+        ]
+
+        for text, state in toggles:
+            self.create_toggle(toggle_frame, text, state)
+
+    def show_features(self):
+        self.clear_main()
+        tk.Label(self.main_frame, text="⚡ Tính năng...",
+                 bg="#1a1a1a", fg="white", font=("Arial", 14)).pack(pady=50)
+
+    def show_tools(self):
+        self.clear_main()
+        tk.Label(self.main_frame, text="🔧 Công cụ...",
+                 bg="#1a1a1a", fg="white", font=("Arial", 14)).pack(pady=50)
+
+    def show_themes(self):
+        self.clear_main()
+        tk.Label(self.main_frame, text="🎨 Giao diện...",
+                 bg="#1a1a1a", fg="white", font=("Arial", 14)).pack(pady=50)
+
+    def show_settings(self):
+        self.clear_main()
+        tk.Label(self.main_frame, text="⚙️ Cài đặt...",
+                 bg="#1a1a1a", fg="white", font=("Arial", 14)).pack(pady=50)
+
+    def clear_main(self):
+        for w in self.main_frame.winfo_children():
+            w.destroy()
+
+    def animate_rainbow(self):
+        color = next(self.rainbow_colors)
+        self.title_label.config(fg=color)
+        self.rainbow_dot.config(fg=color)
+        self.root.after(500, self.animate_rainbow)
+
+    def run(self):
+        self.root.mainloop()
+
+
+if __name__ == "__main__":
+    app = QuantapCodeGUI()
+    app.run()
